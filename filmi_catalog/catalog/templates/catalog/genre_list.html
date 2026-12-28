@@ -1,0 +1,12 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+<h2>Всички жанрове</h2>
+<ul>
+    {% for genre in genres %}
+        <li>
+            <a href="{% url 'genre_movies' genre.pk %}">{{ genre.name }}</a>
+            ({{ genre.movie_count }} филма)
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

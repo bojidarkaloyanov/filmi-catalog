@@ -1,0 +1,22 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+<form method="get" action="{% url 'movie_list' %}">
+    <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Търси по заглавие...">
+    <button type="submit">Търси</button>
+</form>
+
+{% if query and not movies %}
+    <p>Няма намерени филми за „{{ query }}“.</p>
+{% endif %}
+
+<ul>
+    {% for movie in movies %}
+        <li>
+            <a href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a>
+            ({{ movie.year }}) – {{ movie.genre.name }}
+        </li>
+    {% empty %}
+        <li>Няма филми.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

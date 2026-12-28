@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог с филми</title>
+    <link rel="stylesheet" href="{% static 'catalog/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>🎬 Каталог с филми</h1>
+        <nav>
+            <a href="{% url 'movie_list' %}">Всички филми</a> |
+            <a href="{% url 'genre_list' %}">Жанрове</a> |
+            <a href="{% url 'movie_add' %}">+ Добави филм</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

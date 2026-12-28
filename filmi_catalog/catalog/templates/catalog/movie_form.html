@@ -1,0 +1,9 @@
+{% extends 'catalog/base.html' %}
+{% block content %}
+<h2>{% if form.instance.pk %}Редактиране{% else %}Добавяне{% endif %} на филм</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Запази</button>
+</form>
+{% endblock %}
